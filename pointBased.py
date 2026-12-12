@@ -1,4 +1,6 @@
 import math
+import matplotlib.pyplot as plot
+
 
 class point():
     x = 0;
@@ -44,12 +46,12 @@ class Cone():
         for i in range(0, slices):
             sliceX = (radius*2)*i*(1/slices)
             if(sliceX <= radius):
-                maxZ = height*(2*1/slices)
+                maxZ = height*(2*i/slices)
             else:
-                maxZ = height - height*(2*1/slices)
-            maxY = radius/2
+                maxZ = height*(2 - (2*i/slices))
+            maxY = math.sqrt(max(0, radius**2 - (sliceX - radius)**2))
             pointCount = round(math.sqrt((maxZ**2)+(maxY**2))/slicePointDist)         
-            newSlice = Slice(sliceX, radius/2, maxZ, pointCount)
+            newSlice = Slice(sliceX, maxY, maxZ, pointCount)
             self.slices.append(newSlice)
 
     def printSlices(self):
@@ -62,19 +64,39 @@ class Cone():
             pointCount += len(mySlice.points)
         return pointCount
 
+    def getPointLists(self):
+        x = []
+        y = []
+        z = []
+        for mySlice in self.slices:
+            for myPoint in mySlice.points:
+                x.append(myPoint.x)
+                y.append(myPoint.y)
+                z.append(myPoint.z)
+        returnList = [x,y,z]
+        print(returnList)
+        return (returnList)
+                
+
 def main():
     #point1 = point(2,3,4)
     #point2 = point(3,4,5)
     #print(point1.GetInterPointDistance(point2))
     #slice1 = Slice(2, 450, 600, 10)
     #slice1.printPoints()
-    slices = 100
+    slices = 20
     coneRadius = 962
     coneHeight = math.sqrt((1000**2)-(coneRadius**2))
-    slicePointDist = 962/100
+    slicePointDist = 962/20
     cone1 = Cone(coneHeight, coneRadius, slices, slicePointDist)
     cone1.printSlices()
     print(cone1.countPoints())
+
+    fig = plot.figure()
+    figPlot = fig.add_subplot(projection = "3d")
+    pointCoordLists = cone1.getPointLists()
+    figPlot.scatter(pointCoordLists[0], pointCoordLists[1], pointCoordLists[2], c="blue", marker = ".", s = 1)
+    plot.show()
 
 if __name__ == "__main__":
     main()
