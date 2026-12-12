@@ -36,22 +36,26 @@ class Slice():
         print(pointCoords)
 
 class Cone():
-    slices = []
-    radius = 0
-    height = 0;
-    def __init__(self, height, radius, slices, slicePointDist):
+
+    def __init__(self, height, radius, sliceCount, slicePointDist):
+        self.slices = []
         self.radius = radius
         self.height = height
-        for i in range(0, slices):
-            sliceX = (radius*2)*i*(1/slices)
+        for i in range(0, sliceCount):
+            sliceX = (radius*2)*i*(1/sliceCount)
             if(sliceX <= radius):
-                maxZ = height*(2*i/slices)
+                maxZ = height*(2*i/sliceCount)
             else:
-                maxZ = height*(2 - (2*i/slices))
+                maxZ = height*(2 - (2*i/sliceCount))
             maxY = math.sqrt(max(0, radius**2 - (sliceX - radius)**2))
             pointCount = round(math.sqrt((maxZ**2)+(maxY**2))/slicePointDist)         
             newSlice = Slice(sliceX, maxY, maxZ, pointCount)
             self.slices.append(newSlice)
+        startSlice = Slice(0, 0, 0, 1)
+        self.slices.insert(0, startSlice)
+        endSlice = Slice(radius*2, 0, 0, 1)
+        self.slices.append(endSlice)
+        
 
     def printSlices(self):
         for mySlice in self.slices:
