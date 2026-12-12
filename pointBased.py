@@ -20,9 +20,8 @@ class point():
         return dist2
 
 class Slice():
-    x = 0;
-    points = []
     def __init__(self, x, maxY, maxZ, points):
+        self.points = []
         self.x = x;
         for i in range(0, points):
             pointY = maxY - (maxY*(i/points))
@@ -74,7 +73,7 @@ class Cone():
                 y.append(myPoint.y)
                 z.append(myPoint.z)
         returnList = [x,y,z]
-        print(returnList)
+        #print(returnList)
         return (returnList)
                 
 
@@ -84,18 +83,20 @@ def main():
     #print(point1.GetInterPointDistance(point2))
     #slice1 = Slice(2, 450, 600, 10)
     #slice1.printPoints()
-    slices = 20
+    resolution = int(input("Enter resolution"))
+    slices = resolution
     coneRadius = 962
     coneHeight = math.sqrt((1000**2)-(coneRadius**2))
-    slicePointDist = 962/20
+    slicePointDist = coneRadius/resolution
     cone1 = Cone(coneHeight, coneRadius, slices, slicePointDist)
-    cone1.printSlices()
-    print(cone1.countPoints())
+    #cone1.printSlices()
+    #print(cone1.countPoints())
 
     fig = plot.figure()
     figPlot = fig.add_subplot(projection = "3d")
     pointCoordLists = cone1.getPointLists()
     figPlot.scatter(pointCoordLists[0], pointCoordLists[1], pointCoordLists[2], c="blue", marker = ".", s = 1)
+    figPlot.set_aspect('equal')
     plot.show()
 
 if __name__ == "__main__":
