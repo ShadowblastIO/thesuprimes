@@ -1,9 +1,5 @@
 import math
 
-slices = 100
-coneRadius = 962
-slicePointDist = 962/100
-
 class point():
     x = 0;
     y = 0;
@@ -22,12 +18,13 @@ class point():
         return dist2
 
 class Slice():
-    y = 0;
+    x = 0;
     points = []
     def __init__(self, x, maxY, maxZ, points):
+        self.x = x;
         for i in range(0, points):
-            pointY = maxY - (maxY*i*(1/points))
-            pointZ = 0 + (maxZ*i*(1/points))
+            pointY = maxY - (maxY*(i/points))
+            pointZ = (maxZ*(i/points))
             newPoint = point(x, pointY, pointZ)
             self.points.append(newPoint)
 
@@ -37,13 +34,47 @@ class Slice():
             pointCoords.append([myPoint.x, myPoint.y, myPoint.z])
         print(pointCoords)
 
+class Cone():
+    slices = []
+    radius = 0
+    height = 0;
+    def __init__(self, height, radius, slices, slicePointDist):
+        self.radius = radius
+        self.height = height
+        for i in range(0, slices):
+            sliceX = (radius*2)*i*(1/slices)
+            if(sliceX <= radius):
+                maxZ = height*(2*1/slices)
+            else:
+                maxZ = height - height*(2*1/slices)
+            maxY = radius/2
+            pointCount = round(math.sqrt((maxZ**2)+(maxY**2))/slicePointDist)         
+            newSlice = Slice(sliceX, radius/2, maxZ, pointCount)
+            self.slices.append(newSlice)
+
+    def printSlices(self):
+        for mySlice in self.slices:
+            mySlice.printPoints();
+
+    def countPoints(self):
+        pointCount = 0
+        for mySlice in self.slices:
+            pointCount += len(mySlice.points)
+        return pointCount
 
 def main():
-    point1 = point(2,3,4)
-    point2 = point(3,4,5)
-    print(point1.GetInterPointDistance(point2))
-    slice1 = Slice(2, 450, 600, 10)
-    slice1.printPoints()
+    #point1 = point(2,3,4)
+    #point2 = point(3,4,5)
+    #print(point1.GetInterPointDistance(point2))
+    #slice1 = Slice(2, 450, 600, 10)
+    #slice1.printPoints()
+    slices = 100
+    coneRadius = 962
+    coneHeight = math.sqrt((1000**2)-(coneRadius**2))
+    slicePointDist = 962/100
+    cone1 = Cone(coneHeight, coneRadius, slices, slicePointDist)
+    cone1.printSlices()
+    print(cone1.countPoints())
 
 if __name__ == "__main__":
     main()
